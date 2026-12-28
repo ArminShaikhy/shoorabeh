@@ -7,7 +7,7 @@
 <meta name="description" content="پنیرهای کهنهٔ شش کشور، دست‌ساز در خانه و به تعداد کم. هنوز نرسیده‌اند؛ در صف بمانید تا خبرتان کنیم.">
 <meta property="og:title" content="چیز | پنیرهایی که صبر می‌کنند">
 <meta property="og:description" content="پنیرهای کهنهٔ شش کشور، دست‌ساز در خانه و به تعداد کم. هنوز نرسیده‌اند.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1691472898747-363d6d7409de?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=630">
+<meta property="og:image" content="https://arminshaikhy.github.io/chiz/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Vazirmatn:wght@300&display=swap">
@@ -32,18 +32,18 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .6em;
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
 /* ---------- صفحهٔ اول ---------- */
+/* یک میز تاریک و یک چراغ. --x و --y جای چراغ روی عکس است */
+@property --x { syntax: "<number>"; inherits: true; initial-value: .5; }
+@property --y { syntax: "<number>"; inherits: true; initial-value: .5; }
 .hero {
+  --w: min(100vw, calc((100svh - 15.5rem) * 1.7778));
   position: relative;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   background: var(--cellar);
   color: var(--milk);
   overflow: hidden;
+  text-align: center;
 }
-.hero-photo { position: absolute; inset: 0; height: 100%; object-position: 50% 100%; animation: light 2.8s ease-out backwards; }
-@keyframes light { from { filter: brightness(.12); } }
-.hero > :not(img) { position: relative; }
 .bar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -51,14 +51,38 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .6em;
   padding: .5rem var(--gutter);
 }
 .brand { font-size: 2.5rem; }
+.bar a { justify-self: start; text-decoration: none; padding: .5rem 0; }
 .bar a:last-child { justify-self: end; }
-.bar a { text-decoration: none; padding: .5rem 0; }
 .bar a:hover { text-decoration: underline; }
-.hero h1 { text-align: center; font-size: clamp(3.75rem, 11vw, 10rem); line-height: 1.9; }
+.hero h1, .say { position: relative; z-index: 1; pointer-events: none; text-shadow: 0 0 1.5rem var(--cellar); }
+.hero h1 { font-size: clamp(3.75rem, min(9.5vw, 17svh), 9rem); line-height: 1.55; }
 .hero h1 span { margin-right: -.1em; } /* فاصلهٔ «ده» در این فونت در اندازهٔ بزرگ باز است */
-.hero > p { align-self: center; max-width: 52rem; margin-top: -1rem; padding-inline: 1.5rem; text-align: center; font-size: 1.375rem; }
-.hero > .button { margin: auto auto 3.5rem; border-color: var(--cellar); background: var(--cellar); }
-.hero > .button:hover { background: var(--milk); }
+.say { display: grid; justify-items: center; min-height: 3rem; padding-inline: 1.5rem; font-size: 1.375rem; }
+.say a { pointer-events: auto; color: #e9b397; font-size: 1.625rem; line-height: 1.6; }
+.table {
+  direction: ltr;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  margin: -2.5rem auto 0;
+  transition: --x .9s cubic-bezier(.3, 0, .2, 1), --y .9s cubic-bezier(.3, 0, .2, 1), transform .9s cubic-bezier(.3, 0, .2, 1);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 22%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 22%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+.table.follow { transition-duration: .22s; transition-timing-function: ease-out; }
+.table img { position: absolute; inset: 0; height: 100%; transition: filter 1.4s, opacity 1.4s; }
+.table .room { filter: brightness(.2) saturate(.55); }
+.table .lamp {
+  filter: brightness(1.18);
+  -webkit-mask: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #000 calc(var(--w) * .07), transparent calc(var(--w) * .21));
+  mask: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #000 calc(var(--w) * .07), transparent calc(var(--w) * .21));
+}
+.table.all .room { filter: none; }
+.table.all .lamp { opacity: 0; }
+.table a { position: absolute; translate: -50% -50%; width: 25%; aspect-ratio: 1.35; border-radius: 50%; font-size: 0; }
+.table a[href="#nabulsi"] { width: 14%; aspect-ratio: .9; z-index: 1; }
 .button {
   flex: none;
   padding: .7rem 2.5rem;
@@ -91,6 +115,21 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .6em;
 .cheeses .facts { color: var(--ash); }
 .cheeses .dark .facts { color: #bdbcb4; }
 .cheeses a { display: inline-block; margin-top: 1.5rem; }
+
+/* ---------- سری‌های فصلی ---------- */
+.seasonal { background: var(--cellar); color: var(--milk); padding: clamp(4.5rem, 9vw, 8rem) var(--gutter); border-top: 1px solid rgba(247, 247, 244, .12); }
+.seasonal > * { max-width: 68rem; margin-inline: auto; }
+.seasonal-head { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.seasonal-head h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); }
+.seasonal-head p { max-width: 36rem; margin: 1rem auto 0; color: #bdbcb4; }
+.seasonal-list { display: grid; }
+.seasonal article { display: grid; grid-template-columns: minmax(0, 18rem) 1fr auto; gap: .5rem 3rem; align-items: baseline; padding-block: clamp(1.75rem, 3.5vw, 2.5rem); border-top: 1px solid rgba(247, 247, 244, .14); }
+.seasonal article:last-child { border-bottom: 1px solid rgba(247, 247, 244, .14); }
+.seasonal h3 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.75; }
+.seasonal .twist { color: #d79a7c; font-size: 1.35rem; }
+.seasonal .facts { color: #bdbcb4; font-size: 1.125rem; margin-top: .35rem; }
+.seasonal a { white-space: nowrap; }
+
 .care { max-width: 52rem; margin-inline: auto; padding: clamp(3rem, 6vw, 5rem) 1.5rem; text-align: center; }
 
 /* ---------- صف ---------- */
@@ -101,6 +140,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .6em;
 fieldset { border: 0; padding: 0; margin: 3rem 0 2.5rem; }
 legend { width: 100%; }
 .checks { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 0 clamp(1rem, 5vw, 3rem); }
+.checks-label { margin-top: 1.5rem; color: var(--clay); font-size: 1.125rem; }
 .check { display: flex; align-items: center; gap: .6rem; min-height: 3rem; cursor: pointer; }
 .check input { width: 1.125rem; height: 1.125rem; accent-color: var(--cellar); }
 .hint { font-size: 1.125rem; color: var(--ash); }
@@ -127,31 +167,47 @@ legend { width: 100%; }
 
 footer { background: var(--cellar); color: var(--milk); text-align: center; padding: 2.5rem var(--gutter); }
 
+[hidden] { display: none !important; }
+
 @media (max-width: 760px) {
-  .cheeses article { grid-template-columns: 1fr; min-height: 0; }
+  .cheeses article, .seasonal article { grid-template-columns: 1fr; min-height: 0; }
+  .seasonal a { margin-top: .75rem; justify-self: start; }
   .cheeses img { height: auto; aspect-ratio: 10 / 13; }
   .cheeses article:nth-child(even) img { order: 0; }
-  .hero-photo { object-position: 62% 100%; }
-  .hero h1 { margin-top: 1rem; }
+  .hero { --w: calc((100svh - 17rem) * 1.7778); }
+  .say { min-height: 6.5rem; }
+  .checks-label + .checks { grid-template-columns: repeat(2, auto); }
+  .table { margin: -3.5rem calc(100vw - var(--w)) 0 0; transform: translateX(clamp(100vw - var(--w), 50vw - var(--x) * var(--w), 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-photo { animation: none; }
+  .table, .table img { transition: none; }
 }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="hero-photo" src="https://images.unsplash.com/photo-1691472898747-363d6d7409de?auto=format&amp;q=80&amp;w=1800" srcset="https://images.unsplash.com/photo-1691472898747-363d6d7409de?auto=format&amp;q=80&amp;w=900 900w, https://images.unsplash.com/photo-1691472898747-363d6d7409de?auto=format&amp;q=80&amp;w=1800 1800w, https://images.unsplash.com/photo-1691472898747-363d6d7409de?auto=format&amp;q=80&amp;w=2600 2600w" sizes="(max-width: 760px) 170vw, 100vw" alt="قالب‌های پنیر دست‌ساز روی قفسهٔ چوبی" fetchpriority="high">
   <nav class="bar" aria-label="اصلی">
     <a href="#cheeses">پنیرها</a>
     <span class="brand">چیز</span>
     <a href="#queue">صف انتظار</a>
   </nav>
   <h1>هنوز نرسید<span>ه</span></h1>
-  <p>پنیرهایی از شش گوشهٔ دنیا که هفته‌ها و ماه‌ها در سرما صبر می‌کنند. عجله نداریم. هر کدام که رسید، اول به صف خبر می‌دهیم.</p>
-  <a class="button" href="#queue">در صف می‌مانم</a>
+  <div class="say">
+    <p id="intro">شش پنیر از شش گوشهٔ دنیا، در سرما و آب‌نمک. هر کدام که رسید، اول به صف خبر می‌دهیم.</p>
+    <a id="lit" href="#cheeses" hidden></a>
+  </div>
+  <div class="table all" id="table">
+    <img class="room" src="hero.jpg" width="1344" height="756" alt="شش پنیر در بشقاب‌های تیره روی میز چوبی کهنه" fetchpriority="high">
+    <img class="lamp" src="hero.jpg" width="1344" height="756" alt="">
+    <a href="#halloumi" data-say="حلومی کهنه، چهل روز انتظار" style="left:22%;top:44%">حلومی کهنه، چهل روز انتظار</a>
+    <a href="#ezine" data-say="اِزینه، هشت ماه انتظار" style="left:47.5%;top:28%">اِزینه، هشت ماه انتظار</a>
+    <a href="#feta" data-say="فتای کهنه، سه ماه انتظار" style="left:78.5%;top:33%">فتای کهنه، سه ماه انتظار</a>
+    <a href="#brunost" data-say="برونوست، یک روز کامل روی شعله" style="left:76.5%;top:72%">برونوست، یک روز کامل روی شعله</a>
+    <a href="#nabulsi" data-say="نابلسی، دو ماه انتظار" style="left:60.6%;top:47%">نابلسی، دو ماه انتظار</a>
+    <a href="#ricotta" data-say="ریکوتا سالاتا، دو ماه انتظار" style="left:42.5%;top:70%">ریکوتا سالاتا، دو ماه انتظار</a>
+  </div>
 </header>
 
 <main>
@@ -161,7 +217,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
   </section>
 
   <section class="cheeses" aria-label="پنیرها">
-    <article>
+    <article id="halloumi">
       <img src="https://images.unsplash.com/photo-1661349008073-136bed6e6788?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1661349008073-136bed6e6788?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1661349008073-136bed6e6788?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1661349008073-136bed6e6788?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1661349008073-136bed6e6788?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="دو تکه پنیر سفید روی بشقاب چینی" loading="lazy">
       <div>
         <h2>حلومی کهنه</h2>
@@ -175,7 +231,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
         <a href="#queue" data-pick="halloumi">خبرم کنید برای حلومی کهنه</a>
       </div>
     </article>
-    <article>
+    <article id="ezine">
       <img src="https://images.unsplash.com/photo-1748274240982-6b99b423ee93?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1748274240982-6b99b423ee93?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1748274240982-6b99b423ee93?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1748274240982-6b99b423ee93?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1748274240982-6b99b423ee93?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="پنیر سفید کنار زیتون‌های درشت" loading="lazy">
       <div>
         <h2>اِزینه</h2>
@@ -189,7 +245,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
         <a href="#queue" data-pick="ezine">خبرم کنید برای اِزینه</a>
       </div>
     </article>
-    <article>
+    <article id="feta">
       <img src="https://images.unsplash.com/photo-1657195721656-8254f104f289?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1657195721656-8254f104f289?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1657195721656-8254f104f289?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1657195721656-8254f104f289?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1657195721656-8254f104f289?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="تکهٔ پنیر سفید با سبزی خشک روی سالاد" loading="lazy">
       <div>
         <h2>فتای کهنه</h2>
@@ -203,7 +259,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
         <a href="#queue" data-pick="feta">خبرم کنید برای فتای کهنه</a>
       </div>
     </article>
-    <article class="dark">
+    <article id="nabulsi" class="dark">
       <img src="https://images.unsplash.com/photo-1583679863834-36f9db76eea4?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1583679863834-36f9db76eea4?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1583679863834-36f9db76eea4?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1583679863834-36f9db76eea4?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1583679863834-36f9db76eea4?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="مکعب‌های پنیر سفید روی تختهٔ تیره" loading="lazy">
       <div>
         <h2>نابلسی</h2>
@@ -217,7 +273,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
         <a href="#queue" data-pick="nabulsi">خبرم کنید برای نابلسی</a>
       </div>
     </article>
-    <article class="dark">
+    <article id="ricotta" class="dark">
       <img src="https://images.unsplash.com/photo-1579845141186-5993cf5dc06f?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1579845141186-5993cf5dc06f?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1579845141186-5993cf5dc06f?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1579845141186-5993cf5dc06f?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1579845141186-5993cf5dc06f?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="دستی که پنیر خشک را در کاسهٔ تیره خرد می‌کند" loading="lazy">
       <div>
         <h2>ریکوتا سالاتا</h2>
@@ -231,7 +287,7 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
         <a href="#queue" data-pick="ricotta">خبرم کنید برای ریکوتا سالاتا</a>
       </div>
     </article>
-    <article class="dark">
+    <article id="brunost" class="dark">
       <img src="https://images.unsplash.com/photo-1654184738790-642db81e3a99?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040" srcset="https://images.unsplash.com/photo-1654184738790-642db81e3a99?auto=format&amp;fit=crop&amp;q=80&amp;w=480&amp;h=624 480w, https://images.unsplash.com/photo-1654184738790-642db81e3a99?auto=format&amp;fit=crop&amp;q=80&amp;w=800&amp;h=1040 800w, https://images.unsplash.com/photo-1654184738790-642db81e3a99?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=1560 1200w, https://images.unsplash.com/photo-1654184738790-642db81e3a99?auto=format&amp;fit=crop&amp;q=80&amp;w=1800&amp;h=2340 1800w" sizes="(max-width: 760px) 100vw, 50vw" alt="قالب پنیر قهوه‌ای تیره روی چوب" loading="lazy">
       <div>
         <h2>برونوست</h2>
@@ -247,7 +303,71 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
     </article>
   </section>
 
-  <p class="care">هر شش پنیر از لحظهٔ رسیدن باید در یخچال بمانند. در روغن انبارشان نکنید. بوی بد یا لیزی یعنی دیگر نخورید. برای زنان باردار مناسب نیستند، مگر خوب پخته شوند.</p>
+  <section class="seasonal" id="seasonal" aria-label="سری‌های فصلی">
+    <div class="seasonal-head">
+      <h2>سری‌های فصلی و مهمان</h2>
+      <p>علاوه بر شش پنیر همیشگی، هر فصل چند پنیرِ مهمان به تعداد خیلی کم می‌سازیم. همیشه در قفسه نیستند؛ وقتی رسیدند، اول به صف خبر می‌دهیم.</p>
+    </div>
+    <div class="seasonal-list">
+      <article>
+        <div>
+          <h3>بلپر کنوله</h3>
+          <p class="twist">با سیر کبابی، فلفل سیاه و گلپر</p>
+        </div>
+        <div>
+          <p>توپک‌های خشک و سفتِ سوئیسی که شش هفته در یخچال جا می‌افتند تا مثل ترافل روی پاستا، نیمرو و سوپ بتراشیدشان.</p>
+          <p class="facts">از سوئیس، شش هفته خشک‌سازی، ۱۰ توپک</p>
+        </div>
+        <a href="#queue" data-pick="belper">خبرم کنید</a>
+      </article>
+      <article>
+        <div>
+          <h3>چچیلِ گیس‌باف</h3>
+          <p class="twist">با آویشن کوهی و دود چای</p>
+        </div>
+        <div>
+          <p>رشته‌های کش‌آمده و گیس‌بافتِ ارمنی که یک ماه در آب‌نمکِ معطر می‌مانند. رشته‌رشته جدا می‌شود و کنار سفره می‌نشیند.</p>
+          <p class="facts">از ارمنستان، یک ماه انتظار، ۸ شیشه</p>
+        </div>
+        <a href="#queue" data-pick="chechil">خبرم کنید</a>
+      </article>
+      <article>
+        <div>
+          <h3>پنیر کوزه‌ای</h3>
+          <p class="twist">با موسیر خشک و مرزهٔ کوهی</p>
+        </div>
+        <div>
+          <p>پنیرِ پُرشخصیت و خردشوندهٔ آذربایجان که چهار ماه بی‌هوا و پرنمک می‌رسد تا عمقِ طعمش باز شود.</p>
+          <p class="facts">از آذربایجانِ خودمان، چهار ماه انتظار، ۶ ظرف</p>
+        </div>
+        <a href="#queue" data-pick="koozeh">خبرم کنید</a>
+      </article>
+      <article>
+        <div>
+          <h3>شانکلیشِ خشک</h3>
+          <p class="twist">با آویشن شیرازی، سماق و کنجد</p>
+        </div>
+        <div>
+          <p>توپک‌های پنیر ماستِ خشک‌شده بدون روغن، غلتیده در عطرِ ادویهٔ ایرانی. با نان داغ و چند قطره روغن زیتونِ همان لحظه.</p>
+          <p class="facts">از شام، چهار هفته خشک‌سازی، ۱۰ بسته</p>
+        </div>
+        <a href="#queue" data-pick="shanklish">خبرم کنید</a>
+      </article>
+      <article>
+        <div>
+          <h3>میزیثرای خشک</h3>
+          <p class="twist">با پوست نارنج خشک و فلفل سیاه</p>
+        </div>
+        <div>
+          <p>هم‌خانوادهٔ شورِ برونوست: از همان آب پنیرِ تازه ساخته می‌شود و چهل روز می‌خشکد تا رنده‌شدنی و معطر شود.</p>
+          <p class="facts">از یونان، چهل روز خشک‌سازی، ۸ قالب</p>
+        </div>
+        <a href="#queue" data-pick="mizithra">خبرم کنید</a>
+      </article>
+    </div>
+  </section>
+
+  <p class="care">همهٔ پنیرها از لحظهٔ رسیدن باید در یخچال بمانند. در روغن انبارشان نکنید. بوی بد یا لیزی یعنی دیگر نخورید. برای زنان باردار مناسب نیستند، مگر خوب پخته شوند.</p>
 
   <section class="queue" id="queue">
     <h2>در صف بمانید</h2>
@@ -263,7 +383,15 @@ footer { background: var(--cellar); color: var(--milk); text-align: center; padd
           <label class="check"><input type="checkbox" name="cheese" value="ricotta"> ریکوتا سالاتا</label>
           <label class="check"><input type="checkbox" name="cheese" value="brunost"> برونوست</label>
         </div>
-        <p class="hint">اگر انتخاب نکنید، برای هر شش پنیر خبرتان می‌کنیم.</p>
+        <p class="checks-label">سری‌های فصلی (محدود)</p>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="cheese" value="belper"> بلپر کنوله</label>
+          <label class="check"><input type="checkbox" name="cheese" value="chechil"> چچیلِ گیس‌باف</label>
+          <label class="check"><input type="checkbox" name="cheese" value="koozeh"> پنیر کوزه‌ای</label>
+          <label class="check"><input type="checkbox" name="cheese" value="shanklish"> شانکلیشِ خشک</label>
+          <label class="check"><input type="checkbox" name="cheese" value="mizithra"> میزیثرای خشک</label>
+        </div>
+        <p class="hint">اگر انتخاب نکنید، برای هر پنیر که برسد خبرتان می‌کنیم.</p>
       </fieldset>
       <label for="phone">شمارهٔ موبایل</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" aria-describedby="error">
@@ -293,6 +421,45 @@ console.assert(normalizePhone('+98 912 345 6789') === '09123456789');
 console.assert(normalizePhone('02112345678') === null);
 
 const $ = id => document.getElementById(id);
+
+// چراغ هیرو: یک بار دور میز می‌چرخد، بعد دست بازدیدکننده است
+{
+  const table = $('table'), plates = [...table.querySelectorAll('a')];
+  let lit = null, tour;
+  const move = (x, y) => { table.style.setProperty('--x', x); table.style.setProperty('--y', y); };
+  const light = a => {
+    lit = a;
+    table.classList.toggle('all', !a);
+    $('intro').hidden = !!a;
+    $('lit').hidden = !a;
+    if (a) { $('lit').textContent = a.dataset.say; $('lit').href = a.hash; }
+  };
+  const center = a => move(parseFloat(a.style.left) / 100, parseFloat(a.style.top) / 100);
+  const visit = i => {
+    if (!plates[i]) { light(null); move(.5, .5); return; }
+    center(plates[i]); light(plates[i]);
+    tour = setTimeout(visit, 1900, i + 1);
+  };
+  const stop = () => clearTimeout(tour);
+
+  table.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    stop();
+    const b = table.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    table.classList.add('follow');
+    move(x, y);
+    const far = a => Math.hypot(parseFloat(a.style.left) / 100 - x, (parseFloat(a.style.top) / 100 - y) * .5625);
+    const near = plates.reduce((a, b) => far(b) < far(a) ? b : a);
+    if (near !== lit) light(near);
+  });
+  table.addEventListener('pointerleave', () => table.classList.remove('follow'));
+  for (const a of plates) {
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { stop(); center(a); light(a); } });
+    // لمس اول روشن می‌کند، لمس دوم به قصهٔ پنیر می‌رود
+    a.addEventListener('click', e => { stop(); if (lit !== a) { e.preventDefault(); center(a); light(a); } });
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tour = setTimeout(visit, 900, 0);
+}
 
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
   $('form').querySelector(`[value="${a.dataset.pick}"]`).checked = true;
